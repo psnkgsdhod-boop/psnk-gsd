@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้องเรียน / เสนอแนะ · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="complaint">
+<main>
+<div class="page-head">
+  <span class="code">S2</span>
+  <h1>ร้องเรียน / เสนอแนะ / ชมเชย</h1>
+  <p>ข้อมูลผู้แจ้งจะถูกเก็บเป็นความลับ</p>
+</div>
+<form data-form="complaint" data-done="แผนกได้รับเรื่องแล้ว หากท่านระบุช่องทางติดต่อ เจ้าหน้าที่จะแจ้งผลการดำเนินการกลับ">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>ประเภทเรื่อง</h2></div>
+  <div class="card-body">
+<div class="field"><span class="label">เลือกประเภท<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="ประเภทเรื่อง" value="ร้องเรียน" required><span>ร้องเรียน<small>แจ้งปัญหาการให้บริการ</small></span></label><label class="choice"><input type="radio" name="ประเภทเรื่อง" value="ข้อเสนอแนะ"><span>ข้อเสนอแนะ<small>แนวทางปรับปรุง</small></span></label><label class="choice"><input type="radio" name="ประเภทเรื่อง" value="ชมเชย"><span>ชมเชย<small>ขอบคุณเจ้าหน้าที่</small></span></label></div></div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>รายละเอียด</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><label for="f1">หัวข้อ<span class="req">*</span></label><input id="f1" type="text" name="หัวข้อ" required ></div>
+      <div class="field"><label for="f2">วันที่เกิดเหตุ (ถ้ามี)</label><input id="f2" type="date" name="วันที่เกิดเหตุ" data-past></div>
+      <div class="field"><label for="f3">สถานที่ (ถ้ามี)</label><input id="f3" type="text" name="สถานที่" ></div>
+      <div class="field full"><label for="f4">รายละเอียด<span class="req">*</span></label><textarea id="f4" name="รายละเอียด" required ></textarea></div>
+      <div class="field full"><span class="label">รูปประกอบ (ไม่เกิน 3 รูป)</span><div class="uploader"><input type="file" accept="image/*" multiple data-max="3"></div></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>ช่องทางติดต่อกลับ (ไม่บังคับ)</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f5">ชื่อ</label><input id="f5" type="text" name="ชื่อผู้แจ้ง" ><div class="hint">เว้นว่างได้ หากไม่ประสงค์ออกนาม</div></div>
+      <div class="field"><label for="f6">เบอร์โทร / อีเมล</label><input id="f6" type="text" name="ช่องทางติดต่อ" ></div>
+    </div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" type="submit">ส่งเรื่อง</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>

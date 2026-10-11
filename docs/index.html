@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="home">
+<main>
+<div class="page-head">
+  <span class="code">GSD</span>
+  <h1>ระบบแจ้งงานและขอรับบริการ</h1>
+  <p>เลือกบริการที่ต้องการ — ทุกคำขอจะได้รับเลขที่ใบงานสำหรับติดตามสถานะ</p>
+</div>
+<div class="services">
+  <a class="svc" href="repair.html"><span class="svc-code">R1</span><span class="svc-body"><b>แจ้งซ่อม</b><span>ไฟฟ้า ประปา แอร์ ครุภัณฑ์ ประตู หน้าต่าง และอาคาร</span><span class="svc-go">แจ้งซ่อม →</span></span></a>
+  <a class="svc" href="track.html"><span class="svc-code">R2</span><span class="svc-body"><b>ติดตามงาน</b><span>ตรวจสอบสถานะด้วยเลขที่ใบงาน เช่น GS-6910-001</span><span class="svc-go">ค้นหา →</span></span></a>
+  <a class="svc" href="building.html"><span class="svc-code">B1</span><span class="svc-body"><b>งานอาคาร / แม่บ้าน</b><span>ขอทำความสะอาด ขนย้ายของ และงานอาคารอื่น ๆ</span><span class="svc-go">ส่งคำขอ →</span></span></a>
+  <a class="svc" href="room.html"><span class="svc-code">B2</span><span class="svc-body"><b>ขอใช้ห้อง</b><span>จองห้องประชุม ห้องอบรม พร้อมอุปกรณ์</span><span class="svc-go">จองห้อง →</span></span></a>
+  <a class="svc" href="cctv.html"><span class="svc-code">C1</span><span class="svc-body"><b>ขอดูกล้องวงจรปิด</b><span>ขอตรวจสอบหรือสำเนาภาพจากกล้อง CCTV</span><span class="svc-go">ยื่นคำขอ →</span></span></a>
+  <a class="svc" href="survey.html"><span class="svc-code">S1</span><span class="svc-body"><b>ประเมินความพึงพอใจ</b><span>ใช้เวลาไม่ถึง 1 นาที ไม่ต้องระบุชื่อ</span><span class="svc-go">ประเมิน →</span></span></a>
+  <a class="svc" href="complaint.html"><span class="svc-code">S2</span><span class="svc-body"><b>ร้องเรียน / เสนอแนะ</b><span>แจ้งปัญหา ข้อเสนอแนะ หรือคำชมเชย</span><span class="svc-go">เขียนถึงเรา →</span></span></a>
+</div>
+
+<h2 class="section-title">ขั้นตอนการรับงาน</h2>
+<table class="info-table">
+  <tr><th>1. ส่งเรื่อง</th><td>กรอกแบบฟอร์ม ระบบจะออกเลขที่ใบงานให้ทันที</td></tr>
+  <tr><th>2. รับเรื่อง</th><td>เจ้าหน้าที่ตรวจสอบและมอบหมายผู้รับผิดชอบ</td></tr>
+  <tr><th>3. ดำเนินการ</th><td>ติดตามสถานะได้ที่เมนู “ติดตามงาน”</td></tr>
+  <tr><th>4. ปิดงาน</th><td>เมื่อเสร็จสิ้น ขอความร่วมมือทำแบบประเมินความพึงพอใจ</td></tr>
+</table>
+
+<h2 class="section-title">กรณีเร่งด่วน</h2>
+<table class="info-table">
+  <tr><th>ไฟฟ้าดับ น้ำท่วม ท่อแตก ลิฟต์ค้าง กลิ่นไหม้</th><td>โทรภายใน <b style="font-family:var(--mono)" data-cfg-text="EMERGENCY_PHONE"></b> ทันที แล้วจึงแจ้งผ่านระบบภายหลัง</td></tr>
+</table>
+</main>
+</body>
+</html>

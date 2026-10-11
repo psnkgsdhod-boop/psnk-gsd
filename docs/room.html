@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขอใช้ห้อง · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="room">
+<main>
+<div class="page-head">
+  <span class="code">B2</span>
+  <h1>ขอใช้ห้องประชุม</h1>
+  <p>ยื่นล่วงหน้าอย่างน้อย 3 วันทำการ — การจองจะสมบูรณ์เมื่อเจ้าหน้าที่ยืนยัน</p>
+</div>
+<form data-form="room" data-done="เจ้าหน้าที่จะตรวจสอบห้องว่างและยืนยันการจองกลับทางโทรศัพท์">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>ข้อมูลผู้แจ้ง</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f1">ชื่อ-สกุลผู้แจ้ง<span class="req">*</span></label><input id="f1" type="text" name="ชื่อผู้แจ้ง" required autocomplete="name"></div>
+      <div class="field"><label for="f2">เบอร์ติดต่อ / เบอร์ภายใน<span class="req">*</span></label><input id="f2" type="tel" name="เบอร์ติดต่อ" required inputmode="tel"></div>
+      <div class="field full"><label for="f3">หน่วยงาน<span class="req">*</span></label><select id="f3" name="หน่วยงาน" data-list="DEPARTMENTS" data-other required></select></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>รายละเอียดการใช้ห้อง</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><label for="room">ห้องที่ต้องการ<span class="req">*</span></label><select id="room" name="ห้อง" data-list="ROOMS" required></select></div>
+      <div class="field"><label for="f4">หัวข้อประชุม / กิจกรรม<span class="req">*</span></label><input id="f4" type="text" name="หัวข้อ" required ></div>
+      <div class="field"><label for="f5">จำนวนผู้เข้าร่วม<span class="req">*</span></label><input id="f5" type="number" name="จำนวนผู้เข้าร่วม" required min="1"></div>
+      <div class="field"><label for="f6">วันที่<span class="req">*</span></label><input id="f6" type="date" name="วันที่ใช้ห้อง" required data-future></div>
+      <div class="field"><span class="label">เวลา<span class="req">*</span></span><div class="grid" style="gap:8px"><input type="time" name="เวลาเริ่ม" required aria-label="เวลาเริ่ม"><input type="time" name="เวลาสิ้นสุด" required aria-label="เวลาสิ้นสุด"></div></div>
+      <div class="field full"><span class="label">อุปกรณ์ที่ต้องการ</span><div class="choices"><label class="choice"><input type="checkbox" name="อุปกรณ์" value="โปรเจกเตอร์ / จอ"><span>โปรเจกเตอร์ / จอ</span></label><label class="choice"><input type="checkbox" name="อุปกรณ์" value="ไมโครโฟน / เครื่องเสียง"><span>ไมโครโฟน / เครื่องเสียง</span></label><label class="choice"><input type="checkbox" name="อุปกรณ์" value="ประชุมออนไลน์ (กล้อง / ลำโพง)"><span>ประชุมออนไลน์ (กล้อง / ลำโพง)</span></label><label class="choice"><input type="checkbox" name="อุปกรณ์" value="ไวท์บอร์ด"><span>ไวท์บอร์ด</span></label><label class="choice"><input type="checkbox" name="อุปกรณ์" value="จัดโต๊ะแบบห้องเรียน"><span>จัดโต๊ะแบบห้องเรียน</span></label><label class="choice"><input type="checkbox" name="อุปกรณ์" value="จัดโต๊ะแบบ U-shape"><span>จัดโต๊ะแบบ U-shape</span></label></div></div>
+      <div class="field full"><label for="f7">หมายเหตุ</label><textarea id="f7" name="หมายเหตุ" ></textarea></div>
+    </div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" type="submit">ส่งคำขอใช้ห้อง</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>

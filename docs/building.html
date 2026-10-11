@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>งานอาคาร / แม่บ้าน · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="building">
+<main>
+<div class="page-head">
+  <span class="code">B1</span>
+  <h1>งานอาคาร / แม่บ้าน</h1>
+  <p>ขอทำความสะอาด ขนย้ายของ หรืองานอาคารอื่น ๆ (งานซ่อมให้ใช้เมนู “แจ้งซ่อม”)</p>
+</div>
+<form data-form="building" data-done="เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันวันและเวลา">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>ข้อมูลผู้แจ้ง</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f1">ชื่อ-สกุลผู้แจ้ง<span class="req">*</span></label><input id="f1" type="text" name="ชื่อผู้แจ้ง" required autocomplete="name"></div>
+      <div class="field"><label for="f2">เบอร์ติดต่อ / เบอร์ภายใน<span class="req">*</span></label><input id="f2" type="tel" name="เบอร์ติดต่อ" required inputmode="tel"></div>
+      <div class="field full"><label for="f3">หน่วยงาน<span class="req">*</span></label><select id="f3" name="หน่วยงาน" data-list="DEPARTMENTS" data-other required></select></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>ประเภทงาน</h2></div>
+  <div class="card-body">
+<div class="field"><span class="label">เลือกประเภทงาน<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="ประเภทงาน" value="แม่บ้าน / ทำความสะอาด" required><span>แม่บ้าน / ทำความสะอาด<small>ขอทำความสะอาดพื้นที่</small></span></label><label class="choice"><input type="radio" name="ประเภทงาน" value="ขนย้าย / เคลื่อนย้าย"><span>ขนย้าย / เคลื่อนย้าย<small>ย้ายของ ครุภัณฑ์ เฟอร์นิเจอร์</small></span></label><label class="choice"><input type="radio" name="ประเภทงาน" value="อื่น ๆ"><span>อื่น ๆ<small>งานอาคารที่ไม่อยู่ในรายการ</small></span></label></div></div>
+  </div>
+</section>
+<div class="conditional" data-show-when="ประเภทงาน=แม่บ้าน / ทำความสะอาด" hidden>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>งานแม่บ้าน / ทำความสะอาด</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><span class="label">ลักษณะงาน<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="ทำความสะอาดทั่วไป" required><span>ทำความสะอาดทั่วไป</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="ทำความสะอาดใหญ่ (Big Cleaning)"><span>ทำความสะอาดใหญ่ (Big Cleaning)</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="ล้าง / ขัดพื้น"><span>ล้าง / ขัดพื้น</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="เช็ดกระจก / ผนัง"><span>เช็ดกระจก / ผนัง</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="เก็บขยะ / ขยะตกค้าง"><span>เก็บขยะ / ขยะตกค้าง</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="ทำความสะอาดสิ่งปนเปื้อน / สารคัดหลั่ง"><span>ทำความสะอาดสิ่งปนเปื้อน / สารคัดหลั่ง</span></label><label class="choice"><input type="radio" name="ลักษณะงานแม่บ้าน" value="อื่น ๆ (ระบุ)"><span>อื่น ๆ (ระบุ)</span></label></div>
+<input type="text" class="other-input" placeholder="โปรดระบุ" data-other-of="ลักษณะงานแม่บ้าน"><div class="hint">เลือก 1 ข้อที่ตรงที่สุด</div></div>
+      <div class="field"><label for="f4">อาคาร / พื้นที่<span class="req">*</span></label><select id="f4" name="อาคาร" data-list="BUILDINGS" data-other required></select></div>
+      <div class="field"><label for="f5">ชั้น / ห้อง / จุดที่ต้องการ<span class="req">*</span></label><input id="f5" type="text" name="จุดที่ต้องการ" required ></div>
+      <div class="field"><label for="f6">วันที่ต้องการ<span class="req">*</span></label><input id="f6" type="date" name="วันที่ต้องการ" required data-future></div>
+      <div class="field"><label for="f7">ช่วงเวลา</label><input id="f7" type="text" name="ช่วงเวลา" placeholder="เช่น 13:00–15:00 หรือ หลังปิดคลินิก"></div>
+      <div class="field full"><label for="f8">รายละเอียดเพิ่มเติม</label><textarea id="f8" name="รายละเอียด" ></textarea></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="conditional" data-show-when="ประเภทงาน=ขนย้าย / เคลื่อนย้าย" hidden>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>งานขนย้าย / เคลื่อนย้าย</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><label for="f9">สิ่งของที่ต้องการย้าย<span class="req">*</span></label><textarea id="f9" name="รายการสิ่งของ" required placeholder="เช่น โต๊ะทำงาน 2 ตัว ตู้เอกสาร 1 ตู้"></textarea></div>
+      <div class="field"><label for="f10">ย้ายจาก<span class="req">*</span></label><input id="f10" type="text" name="ย้ายจาก" required placeholder="อาคาร / ชั้น / ห้อง"></div>
+      <div class="field"><label for="f11">ย้ายไปที่<span class="req">*</span></label><input id="f11" type="text" name="ย้ายไปที่" required placeholder="อาคาร / ชั้น / ห้อง"></div>
+      <div class="field"><label for="f12">วันที่ต้องการ<span class="req">*</span></label><input id="f12" type="date" name="วันที่ต้องการ" required data-future></div>
+      <div class="field"><label for="f13">ช่วงเวลา</label><input id="f13" type="text" name="ช่วงเวลา" placeholder="เช่น 09:00–12:00"></div>
+      <div class="field"><label for="f14">จำนวนคนที่ต้องการ (ประมาณ)</label><input id="f14" type="number" name="จำนวนคน" min="1" max="20"></div>
+      <div class="field full"><span class="label">รูปถ่ายสิ่งของ (ไม่เกิน 3 รูป)</span><div class="uploader"><input type="file" accept="image/*" multiple data-max="3"></div></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="conditional" data-show-when="ประเภทงาน=อื่น ๆ" hidden>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>งานอื่น ๆ</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f15">อาคาร / พื้นที่<span class="req">*</span></label><select id="f15" name="อาคาร" data-list="BUILDINGS" data-other required></select></div>
+      <div class="field"><label for="f16">ชั้น / ห้อง / จุดที่ต้องการ</label><input id="f16" type="text" name="จุดที่ต้องการ" ></div>
+      <div class="field full"><label for="f17">รายละเอียดงาน<span class="req">*</span></label><textarea id="f17" name="รายละเอียด" required ></textarea></div>
+      <div class="field"><label for="f18">วันที่ต้องการ</label><input id="f18" type="date" name="วันที่ต้องการ" data-future></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="actions">
+  <button class="btn" type="submit">ส่งคำขอ</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>

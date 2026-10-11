@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งซ่อม · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="repair">
+<main>
+<div class="page-head">
+  <span class="code">R1</span>
+  <h1>แจ้งซ่อม</h1>
+  <p>งานซ่อมบำรุงอาคาร ระบบไฟฟ้า ประปา เครื่องปรับอากาศ และครุภัณฑ์ทั่วไป</p>
+</div>
+<form data-form="repair" data-done="เจ้าหน้าที่จะตรวจสอบและติดต่อกลับตามลำดับความเร่งด่วน">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>ข้อมูลผู้แจ้ง</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f1">ชื่อ-สกุลผู้แจ้ง<span class="req">*</span></label><input id="f1" type="text" name="ชื่อผู้แจ้ง" required autocomplete="name"></div>
+      <div class="field"><label for="f2">เบอร์ติดต่อ / เบอร์ภายใน<span class="req">*</span></label><input id="f2" type="tel" name="เบอร์ติดต่อ" required inputmode="tel"></div>
+      <div class="field full"><label for="f3">หน่วยงาน<span class="req">*</span></label><select id="f3" name="หน่วยงาน" data-list="DEPARTMENTS" data-other required></select></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>สถานที่</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f4">อาคาร / พื้นที่<span class="req">*</span></label><select id="f4" name="อาคาร" data-list="BUILDINGS" data-other required></select></div>
+      <div class="field"><label for="f5">ชั้น / ห้อง / จุดที่พบปัญหา<span class="req">*</span></label><input id="f5" type="text" name="จุดที่พบปัญหา" required placeholder="เช่น ชั้น 2 ห้องน้ำหญิงข้างลิฟต์"></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>รายละเอียดงานซ่อม</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><span class="label">ประเภทงาน<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="ไฟฟ้า / แสงสว่าง" required><span>ไฟฟ้า / แสงสว่าง</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="ประปา / สุขภัณฑ์"><span>ประปา / สุขภัณฑ์</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="เครื่องปรับอากาศ"><span>เครื่องปรับอากาศ</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="ประตู / หน้าต่าง / กุญแจ"><span>ประตู / หน้าต่าง / กุญแจ</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="โครงสร้างอาคาร / หลังคา / ฝ้า"><span>โครงสร้างอาคาร / หลังคา / ฝ้า</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="เฟอร์นิเจอร์ / ครุภัณฑ์สำนักงาน"><span>เฟอร์นิเจอร์ / ครุภัณฑ์สำนักงาน</span></label><label class="choice"><input type="radio" name="ประเภทงานซ่อม" value="อื่น ๆ (ระบุ)"><span>อื่น ๆ (ระบุ)</span></label></div>
+<input type="text" class="other-input" placeholder="โปรดระบุ" data-other-of="ประเภทงานซ่อม"></div>
+      <div class="field"><label for="f6">เลขครุภัณฑ์ (ถ้ามี)</label><input id="f6" type="text" name="เลขครุภัณฑ์" placeholder="ดูจากสติกเกอร์บนอุปกรณ์"></div>
+      <div class="field"><span class="label">ความเร่งด่วน<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="ความเร่งด่วน" value="ปกติ" required><span>ปกติ<small>ภายใน 3 วันทำการ</small></span></label><label class="choice"><input type="radio" name="ความเร่งด่วน" value="ด่วน"><span>ด่วน<small>ภายใน 24 ชั่วโมง</small></span></label><label class="choice"><input type="radio" name="ความเร่งด่วน" value="ด่วนมาก"><span>ด่วนมาก<small>กระทบผู้ป่วย / ความปลอดภัย</small></span></label></div></div>
+      <div class="field full"><label for="f7">อาการ / ปัญหาที่พบ<span class="req">*</span></label><textarea id="f7" name="รายละเอียดปัญหา" required placeholder="อธิบายสั้น ๆ ว่าเกิดอะไรขึ้น ตั้งแต่เมื่อไร"></textarea></div>
+      <div class="field full"><span class="label">รูปถ่าย (ไม่เกิน 3 รูป)</span><div class="uploader"><input type="file" accept="image/*" multiple data-max="3"></div><div class="hint">ระบบจะย่อขนาดรูปให้อัตโนมัติก่อนส่ง</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" type="submit">ส่งแจ้งซ่อม</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>

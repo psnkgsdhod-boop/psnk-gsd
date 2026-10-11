@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดตามงาน · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="track">
+<main>
+<div class="page-head">
+  <span class="code">R2</span>
+  <h1>ติดตามสถานะงาน</h1>
+  <p>กรอกเลขที่ใบงานเพื่อดูความคืบหน้า</p>
+</div>
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>เลขที่ใบงาน</h2></div>
+  <div class="card-body">
+    <form id="track-form" class="track-form">
+      <input type="text" placeholder="GS-6910-001" aria-label="เลขที่ใบงาน" autocomplete="off" required>
+      <button class="btn" type="submit">ค้นหา</button>
+    </form>
+    <p class="note" style="margin:10px 0 0">เลขที่ใบงานแสดงหลังส่งเรื่อง — GS แจ้งซ่อม · BH งานอาคาร/แม่บ้าน · RM ขอใช้ห้อง · CC กล้องวงจรปิด · CP ร้องเรียน</p>
+  </div>
+</section>
+<div id="track-result" aria-live="polite"></div>
+</main>
+</body>
+</html>

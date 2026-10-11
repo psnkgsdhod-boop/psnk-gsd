@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขอดูกล้องวงจรปิด · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="cctv">
+<main>
+<div class="page-head">
+  <span class="code">C1</span>
+  <h1>ขอดูภาพกล้องวงจรปิด</h1>
+  <p>ระบบบันทึกภาพย้อนหลังได้ประมาณ 14–30 วัน กรุณายื่นคำขอโดยเร็ว</p>
+</div>
+<section class="card" data-cfg-wrap>
+  <div class="card-body">
+    การขอดูหรือสำเนาภาพต้องได้รับอนุมัติจากผู้บริหาร และกรอกแบบฟอร์มเอกสารประกอบ — <a data-cfg-link="CCTV_DOC_URL" target="_blank" rel="noopener">ดาวน์โหลดแบบฟอร์มเอกสาร</a>
+  </div>
+</section>
+<form data-form="cctv" data-done="เจ้าหน้าที่จะตรวจสอบช่วงเวลาที่ขอและติดต่อกลับเพื่อนัดหมาย">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>ข้อมูลผู้แจ้ง</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field"><label for="f1">ชื่อ-สกุลผู้แจ้ง<span class="req">*</span></label><input id="f1" type="text" name="ชื่อผู้แจ้ง" required autocomplete="name"></div>
+      <div class="field"><label for="f2">เบอร์ติดต่อ / เบอร์ภายใน<span class="req">*</span></label><input id="f2" type="tel" name="เบอร์ติดต่อ" required inputmode="tel"></div>
+      <div class="field full"><label for="f3">หน่วยงาน<span class="req">*</span></label><select id="f3" name="หน่วยงาน" data-list="DEPARTMENTS" data-other required></select></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>เหตุการณ์ที่ต้องการตรวจสอบ</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><span class="label">วัตถุประสงค์<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="วัตถุประสงค์" value="ตรวจสอบเหตุการณ์ภายในหน่วยงาน" required><span>ตรวจสอบเหตุการณ์ภายในหน่วยงาน</span></label><label class="choice"><input type="radio" name="วัตถุประสงค์" value="ทรัพย์สินสูญหาย"><span>ทรัพย์สินสูญหาย</span></label><label class="choice"><input type="radio" name="วัตถุประสงค์" value="อุบัติเหตุ / การกระทบกระทั่ง"><span>อุบัติเหตุ / การกระทบกระทั่ง</span></label><label class="choice"><input type="radio" name="วัตถุประสงค์" value="ประกอบการดำเนินคดี / หนังสือจากเจ้าหน้าที่ตำรวจ"><span>ประกอบการดำเนินคดี / หนังสือจากเจ้าหน้าที่ตำรวจ</span></label><label class="choice"><input type="radio" name="วัตถุประสงค์" value="อื่น ๆ (ระบุ)"><span>อื่น ๆ (ระบุ)</span></label></div>
+<input type="text" class="other-input" placeholder="โปรดระบุ" data-other-of="วัตถุประสงค์"></div>
+      <div class="field"><label for="f4">วันที่เกิดเหตุ<span class="req">*</span></label><input id="f4" type="date" name="วันที่เกิดเหตุ" required data-past></div>
+      <div class="field"><span class="label">ช่วงเวลา (ประมาณ)<span class="req">*</span></span><div class="grid" style="gap:8px"><input type="time" name="ตั้งแต่เวลา" required aria-label="ตั้งแต่เวลา"><input type="time" name="ถึงเวลา" required aria-label="ถึงเวลา"></div></div>
+      <div class="field"><label for="f5">อาคาร / พื้นที่<span class="req">*</span></label><select id="f5" name="อาคาร" data-list="BUILDINGS" data-other required></select></div>
+      <div class="field"><label for="f6">จุดที่เกิดเหตุ / กล้องที่เกี่ยวข้อง<span class="req">*</span></label><input id="f6" type="text" name="จุดที่เกิดเหตุ" required ></div>
+      <div class="field full"><label for="f7">รายละเอียดเหตุการณ์<span class="req">*</span></label><textarea id="f7" name="รายละเอียดเหตุการณ์" required ></textarea></div>
+      <div class="field full"><span class="label">รูปแบบที่ต้องการ<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="รูปแบบ" value="ขอดูภาพ ณ ห้องควบคุม" required><span>ขอดูภาพ ณ ห้องควบคุม</span></label><label class="choice"><input type="radio" name="รูปแบบ" value="ขอสำเนาไฟล์ภาพ"><span>ขอสำเนาไฟล์ภาพ</span></label></div></div>
+      <div class="field full"><label class="choice"><input type="checkbox" name="รับทราบเงื่อนไข" value="รับทราบ" required><span>ข้าพเจ้ารับทราบว่าภาพจากกล้องวงจรปิดเป็นข้อมูลส่วนบุคคล จะใช้เฉพาะตามวัตถุประสงค์ที่ระบุ และไม่เผยแพร่ต่อ</span></label></div>
+    </div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" type="submit">ยื่นคำขอ</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>

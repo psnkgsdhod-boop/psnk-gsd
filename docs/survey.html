@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประเมินความพึงพอใจ · แผนกสนับสนุนทั่วไป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="survey">
+<main>
+<div class="page-head">
+  <span class="code">S1</span>
+  <h1>ประเมินความพึงพอใจ</h1>
+  <p>ไม่ต้องระบุชื่อ — ผลประเมินใช้สำหรับปรับปรุงงานบริการของแผนกเท่านั้น</p>
+</div>
+<form data-form="survey" data-done="ขอบคุณที่สละเวลาประเมิน ความเห็นของท่านจะนำไปปรับปรุงการให้บริการ">
+<section class="card">
+  <div class="card-head"><span class="step">01</span><h2>บริการที่ได้รับ</h2></div>
+  <div class="card-body">
+    <div class="grid">
+      <div class="field full"><span class="label">บริการที่ใช้<span class="req">*</span></span><div class="choices"><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานซ่อมบำรุง" required><span>งานซ่อมบำรุง</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานแม่บ้าน / ทำความสะอาด"><span>งานแม่บ้าน / ทำความสะอาด</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานขนย้าย"><span>งานขนย้าย</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานห้องประชุม"><span>งานห้องประชุม</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานรักษาความปลอดภัย / CCTV"><span>งานรักษาความปลอดภัย / CCTV</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="งานยานพาหนะ"><span>งานยานพาหนะ</span></label><label class="choice"><input type="radio" name="บริการที่ประเมิน" value="อื่น ๆ (ระบุ)"><span>อื่น ๆ (ระบุ)</span></label></div>
+<input type="text" class="other-input" placeholder="โปรดระบุ" data-other-of="บริการที่ประเมิน"></div>
+      <div class="field"><label for="f1">เลขที่ใบงาน (ถ้ามี)</label><input id="f1" type="text" name="เลขที่ใบงานอ้างอิง" placeholder="GS-6910-001" style="font-family:var(--mono)"></div>
+      <div class="field"><label for="f2">หน่วยงาน (ไม่บังคับ)</label><select id="f2" name="หน่วยงาน" data-list="DEPARTMENTS" data-other></select></div>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">02</span><h2>ระดับความพึงพอใจ</h2></div>
+  <div class="card-body">
+<div class="rating-scale"><span>5 = มากที่สุด</span><span>1 = น้อยที่สุด</span></div><div class="rating-row"><span>1. ความรวดเร็วในการให้บริการ<span class="req">*</span></span><div class="rating" role="radiogroup" aria-label="ความรวดเร็วในการให้บริการ"><label class="choice"><input type="radio" name="ความรวดเร็วในการให้บริการ" value="5" required><span>5</span></label><label class="choice"><input type="radio" name="ความรวดเร็วในการให้บริการ" value="4"><span>4</span></label><label class="choice"><input type="radio" name="ความรวดเร็วในการให้บริการ" value="3"><span>3</span></label><label class="choice"><input type="radio" name="ความรวดเร็วในการให้บริการ" value="2"><span>2</span></label><label class="choice"><input type="radio" name="ความรวดเร็วในการให้บริการ" value="1"><span>1</span></label></div></div><div class="rating-row"><span>2. คุณภาพของงาน<span class="req">*</span></span><div class="rating" role="radiogroup" aria-label="คุณภาพของงาน"><label class="choice"><input type="radio" name="คุณภาพของงาน" value="5" required><span>5</span></label><label class="choice"><input type="radio" name="คุณภาพของงาน" value="4"><span>4</span></label><label class="choice"><input type="radio" name="คุณภาพของงาน" value="3"><span>3</span></label><label class="choice"><input type="radio" name="คุณภาพของงาน" value="2"><span>2</span></label><label class="choice"><input type="radio" name="คุณภาพของงาน" value="1"><span>1</span></label></div></div><div class="rating-row"><span>3. ความสุภาพและการสื่อสารของเจ้าหน้าที่<span class="req">*</span></span><div class="rating" role="radiogroup" aria-label="ความสุภาพและการสื่อสารของเจ้าหน้าที่"><label class="choice"><input type="radio" name="ความสุภาพและการสื่อสารของเจ้าหน้าที่" value="5" required><span>5</span></label><label class="choice"><input type="radio" name="ความสุภาพและการสื่อสารของเจ้าหน้าที่" value="4"><span>4</span></label><label class="choice"><input type="radio" name="ความสุภาพและการสื่อสารของเจ้าหน้าที่" value="3"><span>3</span></label><label class="choice"><input type="radio" name="ความสุภาพและการสื่อสารของเจ้าหน้าที่" value="2"><span>2</span></label><label class="choice"><input type="radio" name="ความสุภาพและการสื่อสารของเจ้าหน้าที่" value="1"><span>1</span></label></div></div><div class="rating-row"><span>4. ความสะดวกในการแจ้งงานผ่านระบบ<span class="req">*</span></span><div class="rating" role="radiogroup" aria-label="ความสะดวกในการแจ้งงานผ่านระบบ"><label class="choice"><input type="radio" name="ความสะดวกในการแจ้งงานผ่านระบบ" value="5" required><span>5</span></label><label class="choice"><input type="radio" name="ความสะดวกในการแจ้งงานผ่านระบบ" value="4"><span>4</span></label><label class="choice"><input type="radio" name="ความสะดวกในการแจ้งงานผ่านระบบ" value="3"><span>3</span></label><label class="choice"><input type="radio" name="ความสะดวกในการแจ้งงานผ่านระบบ" value="2"><span>2</span></label><label class="choice"><input type="radio" name="ความสะดวกในการแจ้งงานผ่านระบบ" value="1"><span>1</span></label></div></div><div class="rating-row"><span>5. ความพึงพอใจโดยรวม<span class="req">*</span></span><div class="rating" role="radiogroup" aria-label="ความพึงพอใจโดยรวม"><label class="choice"><input type="radio" name="ความพึงพอใจโดยรวม" value="5" required><span>5</span></label><label class="choice"><input type="radio" name="ความพึงพอใจโดยรวม" value="4"><span>4</span></label><label class="choice"><input type="radio" name="ความพึงพอใจโดยรวม" value="3"><span>3</span></label><label class="choice"><input type="radio" name="ความพึงพอใจโดยรวม" value="2"><span>2</span></label><label class="choice"><input type="radio" name="ความพึงพอใจโดยรวม" value="1"><span>1</span></label></div></div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-head"><span class="step">03</span><h2>ข้อเสนอแนะ</h2></div>
+  <div class="card-body">
+<div class="field full"><label for="f3">สิ่งที่อยากให้ปรับปรุง หรือคำชม</label><textarea id="f3" name="ข้อเสนอแนะ" ></textarea></div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="btn" type="submit">ส่งแบบประเมิน</button>
+  <span class="note">ช่องที่มี <span style="color:var(--bad)">*</span> ต้องกรอก</span>
+</div>
+</form>
+</main>
+</body>
+</html>
