@@ -228,7 +228,9 @@ function getFolder_() {
   if (id) {
     try { return DriveApp.getFolderById(id); } catch (e) { /* ถูกลบไปแล้ว — สร้างใหม่ */ }
   }
-  var folder = DriveApp.createFolder(FOLDER_NAME);
+  // สร้างโฟลเดอร์รูปไว้ในโฟลเดอร์เดียวกับไฟล์ Sheet (ถ้าหาไม่ได้ จึงสร้างที่ My Drive)
+  var parents = DriveApp.getFileById(SpreadsheetApp.getActive().getId()).getParents();
+  var folder = parents.hasNext() ? parents.next().createFolder(FOLDER_NAME) : DriveApp.createFolder(FOLDER_NAME);
   props.setProperty("folderId", folder.getId());
   return folder;
 }
